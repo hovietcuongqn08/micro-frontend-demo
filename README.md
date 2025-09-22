@@ -1,39 +1,54 @@
 # Micro Frontend Demo with Webpack 5 Module Federation
 
-This is a demonstration project showcasing Micro Frontend architecture using Webpack 5's Module Federation. The project consists of two applications:
+This is a demonstration project showcasing Micro Frontend architecture using Webpack 5's Module Federation. The project consists of multiple applications:
 
-1. Host Application (Container) - Port 3000
-2. Remote Application - Port 3001
+1. Host1 Application (Webpack 5) - Port 3001
+2. Host2 Application (Webpack 5) - Port 3002
+3. Remote Application (Webpack 5) - Port 3000
 
 ## Project Structure
 
 ```
 micro-frontend-demo/
-├── host/                 # Host application
+├── host1/                # Host1 application (Webpack 5)
+│   ├── src/             # Source code
+│   ├── public/          # Static assets
+│   ├── package.json     # Dependencies configuration
+│   └── webpack.config.js # Webpack configuration
+├── host2/               # Host2 application (Webpack 5)
 │   ├── src/             # Source code
 │   ├── public/          # Static assets
 │   ├── package.json     # Dependencies configuration
 │   └── webpack.config.js # Webpack configuration
 ├── remote/              # Remote application
 │   ├── src/            # Source code
+│   │   └── components/ # Shared components
 │   ├── public/         # Static assets
 │   ├── package.json    # Dependencies configuration
 │   └── webpack.config.js # Webpack configuration
-└── package.json        # Root configuration
+└── package.json        # Root configuration (Workspace)
 ```
 
 ## Features
 
-- React 18 with TypeScript
+- React 19 with TypeScript
 - Webpack 5 Module Federation
 - Shared components between applications
 - React Router for navigation
 - Hot Module Replacement (HMR)
-- Styled components
+- Yarn Workspaces for monorepo management
+
+## Tech Stack
+
+- React: 19.1.1
+- React DOM: 19.1.1
+- TypeScript: 5.9.2
+- Webpack: 5.101.3
+- React Router DOM: 7.9.1
 
 ## Shared Components
 
-The remote application exposes two components for use in the host application:
+The remote application exposes components for use in the host applications:
 
 1. Button - A customized button component with styling
 2. Counter - A counter component with increment and reset functionality
@@ -43,39 +58,41 @@ The remote application exposes two components for use in the host application:
 1. Install dependencies:
 
    ```bash
-   npm install
+   yarn install
    ```
 
-2. Start both applications:
+2. Start all applications:
 
    ```bash
-   npm start
+   yarn start
    ```
 
 After running:
 
-- Host application: http://localhost:3000
-- Remote application: http://localhost:3001
+- Remote application: http://localhost:3000
+- Host1 application: http://localhost:3001
+- Host2 application: http://localhost:3002
 
 ## Available Scripts
 
-- `npm start` - Runs both applications
-- `npm run start:host` - Runs only the host application
-- `npm run start:remote` - Runs only the remote application
-- `npm run build` - Builds both applications
+- `yarn start` - Runs all applications
+- `yarn start:host1` - Runs only host1 application
+- `yarn start:host2` - Runs only host2 application
+- `yarn start:remote` - Runs only the remote application
+- `yarn build` - Builds all applications
 
 ## Module Federation Configuration
 
 The project uses Webpack 5's Module Federation to share components:
 
-### Host Application (Container)
+### Host Applications
 
 ```javascript
 // webpack.config.js
 new ModuleFederationPlugin({
   name: "host",
   remotes: {
-    remote: "remote@http://localhost:3001/remoteEntry.js",
+    remote: "remote@http://localhost:3000/remoteEntry.js",
   },
   shared: {
     react: { singleton: true },
@@ -99,14 +116,13 @@ new ModuleFederationPlugin({
   shared: {
     react: { singleton: true },
     "react-dom": { singleton: true },
-    "react-router-dom": { singleton: true },
   },
 });
 ```
 
 ## Using Remote Components
 
-In the host application, remote components are imported and used as follows:
+In the host applications, remote components are imported and used as follows:
 
 ```typescript
 // Lazy loading remote components
@@ -129,7 +145,7 @@ const RemoteCounter = React.lazy(() => import("remote/Counter"));
 
 2. **Shared Dependencies**
 
-   - React, ReactDOM, and React Router DOM are shared between applications
+   - React and ReactDOM are shared between applications
    - Using singleton to avoid duplicate instances
 
 3. **Lazy Loading**
@@ -138,8 +154,8 @@ const RemoteCounter = React.lazy(() => import("remote/Counter"));
    - Helps optimize performance and reduce initial bundle size
 
 4. **Styling**
-   - CSS is handled through style-loader and css-loader
-   - Inline styles are used in this demo for simplicity
+   - CSS modules in Webpack applications
+   - Consistent styling across applications
 
 ## Key Benefits
 
@@ -151,14 +167,21 @@ const RemoteCounter = React.lazy(() => import("remote/Counter"));
 2. **Team Autonomy**
 
    - Different teams can work on different applications
-   - Teams can choose their own development pace
+   - Teams can choose their own development pace and tech stack
 
 3. **Scalable Architecture**
+
    - Easy to add new features as separate applications
    - Maintainable codebase with clear boundaries
+
+4. **Performance**
+   - Shared dependencies reduce bundle size
+   - Lazy loading for optimal performance
+   - Independent optimization per application
 
 ## References
 
 - [Webpack 5 Module Federation](https://webpack.js.org/concepts/module-federation/)
 - [React Documentation](https://react.dev/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Module Federation Examples](https://github.com/module-federation/module-federation-examples)
