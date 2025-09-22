@@ -38,7 +38,7 @@ module.exports = {
     new ModuleFederationPlugin({
       name: "host2",
       remotes: {
-        remote: "remote@http://localhost:3001/remoteEntry.js",
+        remote: "remote@http://localhost:3000/remoteEntry.js",
       },
       shared: {
         react: {

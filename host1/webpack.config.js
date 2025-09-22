@@ -6,7 +6,7 @@ module.exports = {
   entry: "./src/index.ts",
   mode: "development",
   devServer: {
-    port: 3000,
+    port: 3001,
     historyApiFallback: true,
     headers: {
       "Access-Control-Allow-Origin": "*",
@@ -38,21 +38,21 @@ module.exports = {
     new ModuleFederationPlugin({
       name: "host1",
       remotes: {
-        remote: "remote@http://localhost:3001/remoteEntry.js",
+        remote: "remote@http://localhost:3000/remoteEntry.js",
       },
       shared: {
-        react: { 
-          singleton: true, 
+        react: {
+          singleton: true,
           requiredVersion: false,
           eager: false,
         },
-        "react-dom": { 
-          singleton: true, 
+        "react-dom": {
+          singleton: true,
           requiredVersion: false,
           eager: false,
         },
-        "react-router-dom": { 
-          singleton: true, 
+        "react-router-dom": {
+          singleton: true,
           requiredVersion: false,
           eager: false,
         },
