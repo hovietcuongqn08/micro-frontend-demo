@@ -8,9 +8,15 @@ module.exports = {
   devServer: {
     port: 3000,
     historyApiFallback: true,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+    },
   },
   resolve: {
     extensions: [".ts", ".tsx", ".js"],
+  },
+  output: {
+    publicPath: "auto",
   },
   module: {
     rules: [
@@ -35,9 +41,21 @@ module.exports = {
         remote: "remote@http://localhost:3001/remoteEntry.js",
       },
       shared: {
-        react: { singleton: true },
-        "react-dom": { singleton: true },
-        "react-router-dom": { singleton: true },
+        react: {
+          singleton: true,
+          requiredVersion: false,
+          eager: false,
+        },
+        "react-dom": {
+          singleton: true,
+          requiredVersion: false,
+          eager: false,
+        },
+        "react-router-dom": {
+          singleton: true,
+          requiredVersion: false,
+          eager: false,
+        },
       },
     }),
     new HtmlWebpackPlugin({
