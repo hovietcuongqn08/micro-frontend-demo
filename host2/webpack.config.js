@@ -6,7 +6,7 @@ module.exports = {
   entry: "./src/index.ts",
   mode: "development",
   devServer: {
-    port: 3000,
+    port: 3002,
     historyApiFallback: true,
     headers: {
       "Access-Control-Allow-Origin": "*",
@@ -36,7 +36,7 @@ module.exports = {
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "host",
+      name: "host2",
       remotes: {
         remote: "remote@http://localhost:3001/remoteEntry.js",
       },

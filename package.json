@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "host",
+    "host1",
+    "host2",
     "remote"
   ],
   "scripts": {
-    "start": "concurrently \"npm run start:host\" \"npm run start:remote\"",
-    "start:host": "npm run start -w host",
+    "start": "concurrently \"npm run start:host1\" \"npm run start:host2\" \"npm run start:remote\"",
+    "start:host1": "npm run start -w host1",
+    "start:host2": "npm run start -w host2",
     "start:remote": "npm run start -w remote",
-    "build": "npm run build -w host && npm run build -w remote"
+    "build": "npm run build -w host1 && npm run build -w host2 && npm run build -w remote"
   },
   "devDependencies": {
     "concurrently": "^8.2.0"

@@ -10,7 +10,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <div style={{ padding: "20px" }}>
-        <h1>Host Application</h1>
+        <h1>Host Application 1</h1>
         <nav style={{ marginBottom: "20px" }}>
           <Link to="/" style={{ marginRight: "10px" }}>
             Home
