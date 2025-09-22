@@ -1,0 +1,18 @@
+{
+  "name": "micro-frontend-demo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "host",
+    "remote"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run start:host\" \"npm run start:remote\"",
+    "start:host": "npm run start -w host",
+    "start:remote": "npm run start -w remote",
+    "build": "npm run build -w host && npm run build -w remote"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
